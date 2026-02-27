@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartTech – Interfaces</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: #f5f6fa; }
+
+/* ===== PAGE SWITCHER ===== */
+.switcher {
+  position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+  z-index: 9999; display: flex; gap: 6px; background: #fff;
+  padding: 6px; border-radius: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+.switcher button {
+  padding: 8px 22px; border: none; border-radius: 24px; font-family: 'Inter', sans-serif;
+  font-size: 13px; font-weight: 600; cursor: pointer; transition: all .25s;
+  background: transparent; color: #555;
+}
+.switcher button.active { background: #2563eb; color: #fff; }
+.switcher button:hover:not(.active) { background: #f0f0f0; }
+
+.page { display: none; }
+.page.active { display: block; }
+
+/* =============================================
+   PAGE 1 — CATALOGUE
+   ============================================= */
+.c-topbar {
+  background: #333; color: #ccc; font-size: 12px;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 40px;
+}
+.c-topbar-right { display: flex; gap: 18px; }
+.c-topbar-right a { color: #ccc; text-decoration: none; }
+.c-topbar-right a:hover { color: #fff; }
+
+.c-header {
+  background: #fff; padding: 14px 40px;
+  display: flex; align-items: center; gap: 20px;
+  border-bottom: 1px solid #e5e5e5;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.c-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+.c-logo-icon {
+  width: 44px; height: 44px; background: #2563eb; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 16px; color: #fff;
+}
+.c-logo-text strong { display: block; font-size: 16px; font-weight: 800; color: #2563eb; }
+.c-logo-text span { font-size: 10px; color: #888; }
+
+.c-search {
+  flex: 1; max-width: 620px; display: flex;
+  border: 2px solid #2563eb; border-radius: 6px; overflow: hidden;
+}
+.c-search select {
+  background: #2563eb; color: #fff; border: none; padding: 0 14px;
+  font-size: 13px; font-family: 'Inter', sans-serif; cursor: pointer; outline: none; font-weight: 500;
+}
+.c-search input {
+  flex: 1; border: none; outline: none; padding: 10px 14px;
+  font-size: 14px; font-family: 'Inter', sans-serif;
+}
+.c-search button {
+  background: #2563eb; border: none; padding: 0 18px; cursor: pointer;
+  color: #fff; font-size: 18px; transition: background .2s;
+}
+.c-search button:hover { background: #1d4ed8; }
+
+.c-header-actions { display: flex; gap: 22px; margin-left: auto; flex-shrink: 0; }
+.c-header-action { display: flex; flex-direction: column; align-items: center; cursor: pointer; gap: 3px; }
+.c-header-action svg { width: 22px; height: 22px; color: #2563eb; }
+.c-header-action span { font-size: 11px; color: #2563eb; font-weight: 600; }
+
+.c-nav {
+  background: #fff; border-bottom: 1px solid #eee;
+  padding: 0 40px; display: flex; align-items: center;
+}
+.c-nav-categories {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 18px; background: #f5f5f5; border-right: 1px solid #eee;
+  cursor: pointer; font-size: 14px; font-weight: 600; color: #333; min-width: 180px;
+}
+.c-nav-categories:hover { background: #eff6ff; color: #2563eb; }
+.c-nav-links { display: flex; }
+.c-nav-links a {
+  padding: 12px 16px; text-decoration: none; font-size: 13px; color: #444;
+  border-bottom: 3px solid transparent; transition: all .2s; white-space: nowrap;
+}
+.c-nav-links a:hover { color: #2563eb; border-bottom-color: #2563eb; }
+
+.c-body { display: flex; min-height: calc(100vh - 160px); }
+
+.c-sidebar {
+  width: 240px; flex-shrink: 0; background: #fff;
+  border-right: 1px solid #eee; padding: 20px 0;
+}
+.c-filter-section { padding: 0 20px 16px; border-bottom: 1px solid #f0f0f0; margin-bottom: 16px; }
+.c-filter-title {
+  display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700; font-size: 14px; margin-bottom: 14px; cursor: pointer;
+}
+.c-filter-title svg { width: 16px; height: 16px; color: #999; }
+.c-filter-option { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer; }
+.c-filter-option input[type="radio"] { accent-color: #2563eb; width: 15px; height: 15px; }
+.c-filter-option label { font-size: 13px; color: #444; cursor: pointer; }
+.c-filter-more { color: #2563eb; font-size: 13px; cursor: pointer; font-weight: 500; margin-top: 4px; }
+
+.c-price-range { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.c-price-range input {
+  flex: 1; border: 1px solid #ddd; border-radius: 4px; padding: 7px 10px;
+  font-size: 12px; font-family: 'Inter', sans-serif; outline: none;
+}
+.c-price-range input:focus { border-color: #2563eb; }
+.c-price-range button {
+  background: #2563eb; color: #fff; border: none; padding: 7px 14px;
+  border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 600;
+}
+.c-checkbox-option { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.c-checkbox-option input { accent-color: #2563eb; width: 15px; height: 15px; }
+.c-checkbox-option label { font-size: 13px; color: #444; }
+
+.c-main { flex: 1; padding: 20px 24px; }
+.c-results-bar {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;
+}
+.c-results-title { font-size: 20px; font-weight: 700; color: #222; }
+.c-results-count { font-size: 13px; color: #888; margin-left: 10px; }
+.c-results-right { display: flex; align-items: center; gap: 12px; }
+.c-sort-label { font-size: 13px; color: #555; }
+.c-sort-select {
+  border: 1px solid #ddd; border-radius: 4px; padding: 7px 12px;
+  font-size: 13px; font-family: 'Inter', sans-serif; outline: none;
+}
+.c-view-toggle { display: flex; gap: 4px; }
+.c-view-btn {
+  background: #f5f5f5; border: 1px solid #ddd; padding: 7px 10px; cursor: pointer;
+  border-radius: 4px; color: #666; display: flex; align-items: center; gap: 4px;
+  font-family: 'Inter', sans-serif; font-size: 12px; transition: all .2s;
+}
+.c-view-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+
+.c-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.c-card {
+  background: #fff; border: 1px solid #eee; border-radius: 8px;
+  overflow: hidden; cursor: pointer; transition: all .25s; position: relative;
+}
+.c-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.12); transform: translateY(-2px); }
+.c-card-img {
+  width: 100%; height: 190px; overflow: hidden; background: #f8f8f8;
+  display: flex; align-items: center; justify-content: center;
+}
+.c-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.c-badge {
+  position: absolute; top: 10px; left: 10px;
+  border-radius: 3px; padding: 3px 8px; font-size: 11px; font-weight: 600;
+}
+.c-badge.default { background: #fff; border: 1px solid #ddd; color: #555; }
+.c-badge.stock { background: #2563eb; color: #fff; }
+.c-badge.oem { background: #2563eb; color: #fff; }
+.c-badge.entrepot { background: #059669; color: #fff; }
+
+.c-card-body { padding: 12px; }
+.c-card-title { font-size: 13px; color: #333; line-height: 1.4; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.c-card-price { font-size: 15px; font-weight: 800; color: #222; margin-bottom: 3px; }
+.c-card-moq { font-size: 12px; color: #888; margin-bottom: 10px; }
+.c-card-actions { display: flex; gap: 8px; }
+.c-btn-demand {
+  flex: 1; background: #2563eb; color: #fff; border: none; border-radius: 4px;
+  padding: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+  font-family: 'Inter', sans-serif; transition: background .2s;
+}
+.c-btn-demand:hover { background: #1d4ed8; }
+.c-btn-chat {
+  background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 8px 10px;
+  font-size: 12px; cursor: pointer; color: #555; display: flex; align-items: center; gap: 4px;
+  font-family: 'Inter', sans-serif; transition: border-color .2s;
+}
+.c-btn-chat:hover { border-color: #2563eb; color: #2563eb; }
+.c-btn-buy {
+  flex: 1; background: #fff; border: 1px solid #2563eb; color: #2563eb; border-radius: 4px;
+  padding: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+  font-family: 'Inter', sans-serif; transition: all .2s;
+}
+.c-btn-buy:hover { background: #2563eb; color: #fff; }
+.c-card-footer { padding: 8px 12px; border-top: 1px solid #f5f5f5; display: flex; align-items: center; gap: 6px; }
+.c-audited { font-size: 11px; color: #2563eb; font-weight: 700; background: #eff6ff; padding: 1px 5px; border-radius: 3px; border: 1px solid #bfdbfe; }
+.c-supplier { font-size: 11px; color: #555; }
+.c-stars { margin-left: auto; font-size: 11px; color: #888; }
+.c-star-val { color: #2563eb; font-weight: 700; }
+
+/* =============================================
+   PAGE 2 — HOMEPAGE
+   ============================================= */
+.k-topbar {
+  background: #222; color: #fff; text-align: center; padding: 9px;
+  font-size: 13px; font-weight: 500;
+}
+.k-topbar a { color: #fff; text-decoration: none; font-weight: 700; }
+
+.k-nav {
+  background: #fff; border-bottom: 1px solid #eee;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 50px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); height: 70px;
+}
+.k-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.k-logo-icon {
+  width: 42px; height: 42px; border: 2.5px solid #222; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 11px; color: #222;
+}
+.k-logo-text { font-size: 20px; font-weight: 800; color: #222; letter-spacing: 1px; }
+
+.k-nav-links { display: flex; align-items: center; }
+.k-nav-links a {
+  padding: 8px 14px; text-decoration: none; font-size: 14px; font-weight: 500; color: #333;
+  border-radius: 6px; transition: all .2s;
+}
+.k-nav-links a:hover { background: #f5f5f5; }
+.k-nav-links a.active { font-weight: 700; }
+
+.k-nav-icons { display: flex; align-items: center; gap: 18px; }
+.k-nav-icon { cursor: pointer; color: #333; transition: color .2s; position: relative; }
+.k-nav-icon:hover { color: #2563eb; }
+.k-nav-icon svg { width: 22px; height: 22px; display: block; }
+.k-cart-badge {
+  position: absolute; top: -6px; right: -6px;
+  background: #2563eb; color: #fff; border-radius: 50%;
+  width: 17px; height: 17px; font-size: 10px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.k-hero {
+  position: relative; height: 570px; overflow: hidden; background: #1a1a1a;
+}
+.k-slide {
+  position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease;
+  display: flex; align-items: center;
+}
+.k-slide.active { opacity: 1; }
+.k-slide-bg {
+  position: absolute; inset: 0; background-size: cover; background-position: center;
+  transition: transform 7s ease; transform: scale(1.05);
+}
+.k-slide.active .k-slide-bg { transform: scale(1); }
+.k-slide-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.15) 60%, transparent 100%); }
+.k-slide-content { position: relative; z-index: 2; padding: 0 80px; max-width: 560px; }
+.k-slide-tag { background: #2563eb; color: #fff; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 3px; display: inline-block; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 1px; }
+.k-slide-title { font-size: 54px; font-weight: 800; color: #fff; line-height: 1.08; margin-bottom: 14px; }
+.k-slide-subtitle { font-size: 17px; color: rgba(255,255,255,0.85); margin-bottom: 28px; line-height: 1.5; }
+.k-slide-btns { display: flex; gap: 12px; }
+.k-btn-primary {
+  background: #2563eb; color: #fff; padding: 13px 28px; border-radius: 6px;
+  font-size: 15px; font-weight: 600; cursor: pointer; border: none;
+  font-family: 'Inter', sans-serif; transition: all .2s;
+}
+.k-btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+.k-btn-secondary {
+  background: transparent; color: #fff; padding: 13px 28px; border-radius: 6px;
+  font-size: 15px; font-weight: 600; cursor: pointer; border: 2px solid rgba(255,255,255,0.7);
+  font-family: 'Inter', sans-serif; transition: all .2s;
+}
+.k-btn-secondary:hover { background: rgba(255,255,255,0.15); }
+
+.k-slide-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(255,255,255,0.15); backdrop-filter: blur(4px); border: none;
+  color: #fff; width: 46px; height: 46px; border-radius: 50%;
+  cursor: pointer; z-index: 10; transition: background .2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.k-slide-nav:hover { background: rgba(255,255,255,0.3); }
+.k-slide-nav.prev { left: 20px; }
+.k-slide-nav.next { right: 20px; }
+.k-slide-dots { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; }
+.k-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: all .3s; }
+.k-dot.active { background: #fff; width: 24px; border-radius: 4px; }
+
+.k-order-popup {
+  position: absolute; bottom: 30px; left: 30px; z-index: 20;
+  background: #fff; border-radius: 12px; padding: 14px 16px;
+  display: flex; align-items: center; gap: 14px; max-width: 340px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  animation: slideUp .5s ease 1s both;
+}
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.k-popup-img-box {
+  width: 54px; height: 54px; border-radius: 8px; background: #f5f5f5;
+  display: flex; align-items: center; justify-content: center; font-size: 26px;
+  position: relative; flex-shrink: 0;
+}
+.k-popup-badge { position: absolute; top: -4px; right: -4px; background: #2563eb; color: #fff; font-size: 9px; font-weight: 700; padding: 2px 5px; border-radius: 3px; }
+.k-popup-text p { font-size: 12px; color: #888; margin-bottom: 2px; }
+.k-popup-text strong { font-size: 13px; color: #2563eb; display: block; margin-bottom: 2px; }
+.k-popup-text span { font-size: 11px; color: #aaa; }
+
+.k-whatsapp {
+  position: fixed; bottom: 28px; right: 28px; z-index: 999;
+  display: flex; align-items: center; gap: 10px;
+}
+.k-whatsapp-btn {
+  width: 54px; height: 54px; background: #2563eb; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 18px rgba(37,99,235,0.4); cursor: pointer; transition: transform .2s;
+}
+.k-whatsapp-btn:hover { transform: scale(1.1); }
+.k-whatsapp-btn svg { width: 30px; height: 30px; fill: #fff; }
+.k-whatsapp-tooltip {
+  background: #fff; border: 1px solid #eee; border-radius: 8px; padding: 8px 14px;
+  font-size: 12px; color: #333; box-shadow: 0 4px 12px rgba(0,0,0,0.1); white-space: nowrap;
+}
+
+.k-categories-section { background: #fff; padding: 28px 50px; border-bottom: 1px solid #eee; }
+.k-section-title {
+  font-size: 20px; font-weight: 800; color: #222; margin-bottom: 18px;
+  display: flex; align-items: center; gap: 12px;
+}
+.k-section-title::after { content: ''; flex: 1; height: 2px; background: linear-gradient(90deg, #2563eb, transparent); }
+.k-cats { display: flex; gap: 14px; flex-wrap: wrap; }
+.k-cat {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 16px 22px; background: #f9f9f9; border: 1px solid #eee;
+  border-radius: 12px; cursor: pointer; transition: all .2s; min-width: 90px;
+}
+.k-cat:hover { background: #eff6ff; border-color: #2563eb; transform: translateY(-2px); }
+.k-cat-icon { font-size: 28px; }
+.k-cat-label { font-size: 12px; font-weight: 600; color: #444; text-align: center; }
+
+.k-products-section { padding: 32px 50px; }
+.k-products-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.k-view-all { color: #2563eb; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; }
+.k-view-all:hover { text-decoration: underline; }
+
+.k-prod-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.k-prod-card {
+  background: #fff; border: 1px solid #eee; border-radius: 12px;
+  overflow: hidden; cursor: pointer; transition: all .25s;
+}
+.k-prod-card:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.1); transform: translateY(-3px); }
+.k-prod-img {
+  height: 190px; background: #f8f8f8; display: flex; align-items: center;
+  justify-content: center; position: relative; overflow: hidden;
+}
+.k-prod-img img { width: 100%; height: 100%; object-fit: cover; }
+.k-prod-promo { position: absolute; top: 10px; left: 10px; background: #2563eb; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+.k-prod-wishlist {
+  position: absolute; top: 10px; right: 10px; width: 32px; height: 32px;
+  background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1); cursor: pointer; transition: all .2s;
+}
+.k-prod-wishlist:hover { background: #eff6ff; }
+.k-prod-wishlist svg { width: 16px; height: 16px; color: #ccc; }
+
+.k-prod-body { padding: 14px; }
+.k-prod-cat { font-size: 11px; color: #888; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.k-prod-name { font-size: 14px; font-weight: 600; color: #222; margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; }
+.k-prod-stars { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
+.k-stars-filled { color: #f59e0b; font-size: 13px; }
+.k-stars-count { font-size: 12px; color: #888; }
+.k-prod-pricing { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.k-prod-price { font-size: 18px; font-weight: 800; color: #2563eb; }
+.k-prod-old { font-size: 13px; color: #bbb; text-decoration: line-through; }
+.k-prod-footer { display: flex; gap: 8px; }
+.k-btn-cart {
+  flex: 1; background: #2563eb; color: #fff; border: none; border-radius: 7px;
+  padding: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+  font-family: 'Inter', sans-serif; transition: background .2s;
+}
+.k-btn-cart:hover { background: #1d4ed8; }
+.k-btn-quick {
+  background: #fff; border: 1px solid #ddd; border-radius: 7px; padding: 10px 12px;
+  cursor: pointer; color: #555; transition: all .2s; display: flex; align-items: center;
+}
+.k-btn-quick:hover { border-color: #2563eb; color: #2563eb; }
+.k-btn-quick svg { width: 16px; height: 16px; }
+
+.k-banner-strip { background: #2563eb; padding: 28px 50px; display: flex; }
+.k-banner-item { flex: 1; display: flex; align-items: center; gap: 14px; padding: 0 30px; border-right: 1px solid rgba(255,255,255,0.2); }
+.k-banner-item:last-child { border-right: none; }
+.k-banner-icon { font-size: 32px; }
+.k-banner-text strong { display: block; color: #fff; font-size: 15px; font-weight: 700; }
+.k-banner-text span { color: rgba(255,255,255,0.8); font-size: 12px; }
+
+.k-footer { background: #1a1a1a; color: #aaa; padding: 40px 50px 20px; }
+.k-footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 30px; }
+.k-footer-brand-name { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+.k-footer-brand-desc { font-size: 13px; line-height: 1.6; margin-bottom: 16px; }
+.k-footer-contact { font-size: 13px; line-height: 2; }
+.k-footer-contact a { color: #2563eb; text-decoration: none; }
+.k-footer-col-title { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+.k-footer-links { display: flex; flex-direction: column; gap: 8px; }
+.k-footer-links a { color: #aaa; text-decoration: none; font-size: 13px; transition: color .2s; }
+.k-footer-links a:hover { color: #2563eb; }
+.k-footer-bottom { border-top: 1px solid #333; padding-top: 18px; display: flex; justify-content: space-between; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<!-- SWITCHER -->
+<div class="switcher">
+  <button class="active" onclick="showPage('catalog', this)">📦 Page Catalogue</button>
+  <button onclick="showPage('homepage', this)">🏠 Page d'Accueil</button>
+</div>
+
+<!-- =============================================
+     PAGE 1 — CATALOGUE
+     ============================================= -->
+<div id="catalog" class="page active">
+  <div class="c-topbar">
+    <span>Bienvenue sur SmartTech – Spécialiste téléphonie au Cameroun</span>
+    <div class="c-topbar-right">
+      <a href="#">Aide</a>
+      <a href="#">Applications</a>
+      <a href="#">Français ▾</a>
+    </div>
+  </div>
+
+  <div class="c-header">
+    <a class="c-logo" href="#">
+      <div class="c-logo-icon">ST</div>
+      <div class="c-logo-text">
+        <strong>SmartTech</strong>
+        <span>Téléphonie & Accessoires</span>
+      </div>
+    </a>
+    <div class="c-search">
+      <select>
+        <option>Produits ▾</option>
+        <option>Téléphones</option>
+        <option>Accessoires</option>
+        <option>Tablettes</option>
+      </select>
+      <input type="text" value="téléphones smartphones">
+      <button>🔍</button>
+    </div>
+    <div class="c-header-actions">
+      <div class="c-header-action">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+        <span>Publier RFQ</span>
+      </div>
+      <div class="c-header-action">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Connexion</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="c-nav">
+    <div class="c-nav-categories">
+      ☰ &nbsp;Toutes Catégories
+    </div>
+    <div class="c-nav-links">
+      <a href="#">Acheteur ▾</a>
+      <a href="#">Aide ▾</a>
+      <a href="#">Applications ▾</a>
+    </div>
+  </div>
+
+  <div class="c-body">
+    <div class="c-sidebar">
+      <div class="c-filter-section">
+        <div class="c-filter-title">
+          Catégorie
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m18 15-6-6-6 6"/></svg>
+        </div>
+        <div class="c-filter-option"><input type="radio" name="cat" id="c1"><label for="c1">Smartphones</label></div>
+        <div class="c-filter-option"><input type="radio" name="cat" id="c2" checked><label for="c2">Accessoires</label></div>
+        <div class="c-filter-option"><input type="radio" name="cat" id="c3"><label for="c3">Tablettes</label></div>
+        <div class="c-filter-option"><input type="radio" name="cat" id="c4"><label for="c4">Pièces détachées</label></div>
+        <div class="c-filter-more">+ Voir plus</div>
+      </div>
+      <div class="c-filter-section">
+        <div class="c-filter-title">Commande Min. <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m18 15-6-6-6 6"/></svg></div>
+        <div class="c-price-range">
+          <input type="text" placeholder="Moins que">
+          <button>OK</button>
+        </div>
+      </div>
+      <div class="c-filter-section">
+        <div class="c-filter-title">Prix (FCFA) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m18 15-6-6-6 6"/></svg></div>
+        <div class="c-price-range">
+          <input type="text" placeholder="Min">
+          <input type="text" placeholder="Max">
+          <button>OK</button>
+        </div>
+      </div>
+      <div class="c-filter-section">
+        <div class="c-filter-title">Types de Produits <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m18 15-6-6-6 6"/></svg></div>
+        <div class="c-checkbox-option"><input type="checkbox" id="t1"><label for="t1">Service Échange Sécurisé</label></div>
+        <div class="c-checkbox-option"><input type="checkbox" id="t2"><label for="t2">Acheter des Échantillons</label></div>
+        <div class="c-checkbox-option"><input type="checkbox" id="t3"><label for="t3">OEM/ODM</label></div>
+        <div class="c-checkbox-option"><input type="checkbox" id="t4"><label for="t4">Entrepôt local</label></div>
+      </div>
+    </div>
+
+    <div class="c-main">
+      <div class="c-results-bar">
+        <div>
+          <span class="c-results-title">Téléphones & Accessoires</span>
+          <span class="c-results-count">1 247 610 produits disponibles</span>
+        </div>
+        <div class="c-results-right">
+          <span class="c-sort-label">Trier par :</span>
+          <select class="c-sort-select">
+            <option>Meilleure Correspondance</option>
+            <option>Prix croissant</option>
+            <option>Prix décroissant</option>
+            <option>Nouveautés</option>
+          </select>
+          <div class="c-view-toggle">
+            <button class="c-view-btn active">⊞ Grille</button>
+            <button class="c-view-btn">≡ Liste</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="c-grid">
+        <div class="c-card">
+          <div class="c-card-img"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=260&fit=crop" alt=""></div>
+          <span class="c-badge stock">En Stock</span>
+          <div class="c-card-body">
+            <div class="c-card-title">Smartphone Android 6.7" 8Go RAM 256Go – Double SIM 4G LTE</div>
+            <div class="c-card-price">85 000 – 120 000 FCFA / Pièce</div>
+            <div class="c-card-moq">5 Pièces (MOQ)</div>
+            <div class="c-card-actions">
+              <button class="c-btn-demand">Envoyer demande</button>
+              <button class="c-btn-chat">💬 Discuter</button>
+            </div>
+          </div>
+          <div class="c-card-footer">
+            <span class="c-audited">Audité</span>
+            <span class="c-supplier">SmartTech Yaoundé</span>
+            <span class="c-stars"><span class="c-star-val">5.0★</span> (12)</span>
+          </div>
+        </div>
+
+        <div class="c-card">
+          <div class="c-card-img"><img src="https://images.unsplash.com/photo-1585060544812-6b45742d762f?w=400&h=260&fit=crop" alt=""></div>
+          <span class="c-badge oem">OEM/ODM</span>
+          <div class="c-card-body">
+            <div class="c-card-title">Samsung Galaxy A54 5G 128Go Noir – Écran AMOLED 6.4"</div>
+            <div class="c-card-price">180 000 – 210 000 FCFA / Pièce</div>
+            <div class="c-card-moq">3 Pièces (MOQ)</div>
+            <div class="c-card-actions">
+              <button class="c-btn-demand">Envoyer demande</button>
+              <button class="c-btn-chat">💬 Discuter</button>
+            </div>
+          </div>
+          <div class="c-card-footer">
+            <span class="c-audited">Audité</span>
+            <span class="c-supplier">MobilePro Cameroun</span>
+            <span class="c-stars"><span class="c-star-val">4.8★</span> (7)</span>
+          </div>
+        </div>
+
+        <div class="c-card">
+          <div class="c-card-img"><img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=260&fit=crop" alt=""></div>
+          <span class="c-badge entrepot">Entrepôt local</span>
+          <div class="c-card-body">
+            <div class="c-card-title">Écouteurs Sans Fil Bluetooth 5.3 – Réduction de Bruit Active</div>
+            <div class="c-card-price">15 000 – 22 000 FCFA / Pièce</div>
+            <div class="c-card-moq">10 Pièces (MOQ)</div>
+            <div class="c-card-actions">
+              <button class="c-btn-demand">Envoyer demande</button>
+              <button class="c-btn-chat">💬 Discuter</button>
+            </div>
+          </div>
+          <div class="c-card-footer">
+            <span class="c-audited">Audité</span>
+            <span class="c-supplier">TechStore Douala</span>
+            <span class="c-stars"><span class="c-star-val">4.9★</span> (34)</span>
+          </div>
+        </div>
+
+        <div class="c-card">
+          <div class="c-card-img"><img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&h=260&fit=crop" alt=""></div>
+          <span class="c-badge default">Commande d'échantillon</span>
+          <div class="c-card-body">
+            <div class="c-card-title">Chargeur Rapide 65W USB-C – Compatible iPhone, Samsung, Xiaomi</div>
+            <div class="c-card-price">8 000 – 12 000 FCFA / Pièce</div>
+            <div class="c-card-moq">25 Pièces (MOQ)</div>
+            <div class="c-card-actions">
+              <button class="c-btn-buy">Acheter</button>
+              <button class="c-btn-chat">💬 Discuter</button>
+            </div>
+          </div>
+          <div class="c-card-footer">
+            <span class="c-audited">Audité</span>
+            <span class="c-supplier">ElectroParts CM</span>
+            <span class="c-stars"><span class="c-star-val">5.0★</span> (18)</span>
+          </div>
+        </div>
+
+        <div class="c-card">
+          <div class="c-card-img"><img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&h=260&fit=crop" alt=""></div>
+          <span class="c-badge oem">OEM/ODM</span>
+          <div class="c-card-body">
+            <div class="c-card-title">Tablette Android 10.1" 4Go RAM 64Go – WiFi + 4G – Stylet inclus</div>
+            <div class="c-card-price">95 000 – 130 000 FCFA / Pièce</div>
+            <div class="c-card-moq">2 Pièces (MOQ)</div>
+            <div class="c-card-actions">
+              <button class="c-btn-demand">Envoyer demande</button>
+              <button class="c-btn-chat">💬 Discuter</button>
+            </div>
+          </div>
+          <div class="c-card-footer">
+            <span class="c-audited">Audité</span>
+            <span class="c-supplier">DigiTech Africa</span>
+            <span class="c-stars"><span class="c-star-val">4.7★</span> (9)</span>
+          </div>
+        </div>
+
+        <div class="c-card">
+          <div class="c-card-img"><img src="https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=400&h=260&fit=crop" alt=""></div>
+          <span class="c-badge stock">En Stock</span>
+          <div class="c-card-body">
+            <div class="c-card-title">Montre Connectée Sport Bluetooth – Suivi Santé GPS Étanche</div>
+            <div class="c-card-price">25 000 – 45 000 FCFA / Pièce</div>
+            <div class="c-card-moq">5 Pièces (MOQ)</div>
+            <div class="c-card-actions">
+              <button class="c-btn-demand">Envoyer demande</button>
+              <button class="c-btn-chat">💬 Discuter</button>
+            </div>
+          </div>
+          <div class="c-card-footer">
+            <span class="c-audited">Audité</span>
+            <span class="c-supplier">WearTech Cameroun</span>
+            <span class="c-stars"><span class="c-star-val">4.9★</span> (22)</span>
+          </div>
+        </div>
+
+        <div class="c-card">
+          <div class="c-card-img"><img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&h=260&fit=crop" alt=""></div>
+          <span class="c-badge default">Commande d'échantillon</span>
+          <div class="c-card-body">
+            <div class="c-card-title">Coque Protection Militaire iPhone 15 Pro Max – Anti-choc Certifiée</div>
+            <div class="c-card-price">3 500 – 6 000 FCFA / Pièce</div>
+            <div class="c-card-moq">50 Pièces (MOQ)</div>
+            <div class="c-card-actions">
+              <button class="c-btn-demand">Envoyer demande</button>
+              <button class="c-btn-chat">💬 Discuter</button>
+            </div>
+          </div>
+          <div class="c-card-footer">
+            <span class="c-audited">Audité</span>
+            <span class="c-supplier">CasePro Afrique</span>
+            <span class="c-stars"><span class="c-star-val">5.0★</span> (41)</span>
+          </div>
+        </div>
+
+        <div class="c-card">
+          <div class="c-card-img"><img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=400&h=260&fit=crop" alt=""></div>
+          <span class="c-badge entrepot">Entrepôt local</span>
+          <div class="c-card-body">
+            <div class="c-card-title">Batterie Externe 20 000 mAh Charge Rapide 22W – Triple USB</div>
+            <div class="c-card-price">18 000 – 28 000 FCFA / Pièce</div>
+            <div class="c-card-moq">8 Pièces (MOQ)</div>
+            <div class="c-card-actions">
+              <button class="c-btn-buy">Acheter</button>
+              <button class="c-btn-chat">💬 Discuter</button>
+            </div>
+          </div>
+          <div class="c-card-footer">
+            <span class="c-audited">Audité</span>
+            <span class="c-supplier">PowerSource CM</span>
+            <span class="c-stars"><span class="c-star-val">4.8★</span> (15)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =============================================
+     PAGE 2 — HOMEPAGE
+     ============================================= -->
+<div id="homepage" class="page">
+  <div class="k-topbar">
+    Appelez-nous : <a href="#">695 74 06 43</a> / <a href="#">671 77 19 90</a>
+  </div>
+
+  <nav class="k-nav">
+    <a class="k-logo" href="#">
+      <div class="k-logo-icon">KI</div>
+      <span class="k-logo-text">SMARTTECH</span>
+    </a>
+    <div class="k-nav-links">
+      <a href="#" class="active">Accueil</a>
+      <a href="#">Nos Produits ▾</a>
+      <a href="#">Blog</a>
+      <a href="#">À propos</a>
+      <a href="#">FAQ</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="k-nav-icons">
+      <div class="k-nav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </div>
+      <div class="k-nav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="k-nav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <div class="k-cart-badge">2</div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="k-hero">
+    <div class="k-slide active">
+      <div class="k-slide-bg" style="background-image:url('https://images.unsplash.com/photo-1556656793-08538906a9f8?w=1400&h=600&fit=crop')"></div>
+      <div class="k-slide-overlay"></div>
+      <div class="k-slide-content">
+        <span class="k-slide-tag">Offre Spéciale</span>
+        <div class="k-slide-title">Promotions<br>Smartphones</div>
+        <div class="k-slide-subtitle">Meilleur prix smartphone au Cameroun – Livraison rapide</div>
+        <div class="k-slide-btns">
+          <button class="k-btn-primary">Voir les offres</button>
+          <button class="k-btn-secondary">En savoir plus</button>
+        </div>
+      </div>
+    </div>
+    <div class="k-slide">
+      <div class="k-slide-bg" style="background-image:url('https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1400&h=600&fit=crop')"></div>
+      <div class="k-slide-overlay"></div>
+      <div class="k-slide-content">
+        <span class="k-slide-tag">Nouveautés</span>
+        <div class="k-slide-title">Accessoires<br>Tendance</div>
+        <div class="k-slide-subtitle">Sélection d'accessoires premium pour tous vos appareils</div>
+        <div class="k-slide-btns">
+          <button class="k-btn-primary">Découvrir</button>
+          <button class="k-btn-secondary">En savoir plus</button>
+        </div>
+      </div>
+    </div>
+    <div class="k-slide">
+      <div class="k-slide-bg" style="background-image:url('https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=1400&h=600&fit=crop')"></div>
+      <div class="k-slide-overlay"></div>
+      <div class="k-slide-content">
+        <span class="k-slide-tag">Service Échange</span>
+        <div class="k-slide-title">Échangez<br>Votre Téléphone</div>
+        <div class="k-slide-subtitle">Reprise de votre ancien appareil avec estimation immédiate</div>
+        <div class="k-slide-btns">
+          <button class="k-btn-primary">Soumettre un échange</button>
+          <button class="k-btn-secondary">En savoir plus</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="k-slide-nav prev" onclick="changeSlide(-1)">&#8249;</button>
+    <button class="k-slide-nav next" onclick="changeSlide(1)">&#8250;</button>
+    <div class="k-slide-dots">
+      <div class="k-dot active" onclick="goSlide(0)"></div>
+      <div class="k-dot" onclick="goSlide(1)"></div>
+      <div class="k-dot" onclick="goSlide(2)"></div>
+    </div>
+
+    <div class="k-order-popup">
+      <div class="k-popup-img-box">
+        📱
+        <span class="k-popup-badge">NOUVEAU</span>
+      </div>
+      <div class="k-popup-text">
+        <p>À Douala, Cameroun vient de commander un</p>
+        <strong>Tecno Pop 10C – 64GB ROM – 2+2GB RAM – 2SIM</strong>
+        <span>il y a 25 minutes</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="k-categories-section">
+    <div class="k-section-title">Nos Catégories</div>
+    <div class="k-cats">
+      <div class="k-cat"><div class="k-cat-icon">📱</div><div class="k-cat-label">Smartphones</div></div>
+      <div class="k-cat"><div class="k-cat-icon">🎧</div><div class="k-cat-label">Écouteurs</div></div>
+      <div class="k-cat"><div class="k-cat-icon">⌚</div><div class="k-cat-label">Montres</div></div>
+      <div class="k-cat"><div class="k-cat-icon">💻</div><div class="k-cat-label">Tablettes</div></div>
+      <div class="k-cat"><div class="k-cat-icon">🔋</div><div class="k-cat-label">Batteries</div></div>
+      <div class="k-cat"><div class="k-cat-icon">🔌</div><div class="k-cat-label">Chargeurs</div></div>
+      <div class="k-cat"><div class="k-cat-icon">🛡️</div><div class="k-cat-label">Coques</div></div>
+      <div class="k-cat"><div class="k-cat-icon">🔄</div><div class="k-cat-label">Échanges</div></div>
+    </div>
+  </div>
+
+  <div class="k-products-section">
+    <div class="k-products-header">
+      <div class="k-section-title" style="flex:1;margin-bottom:0">Produits Populaires</div>
+      <a href="#" class="k-view-all">Voir tout →</a>
+    </div>
+    <div style="height:20px"></div>
+    <div class="k-prod-grid">
+      <div class="k-prod-card">
+        <div class="k-prod-img">
+          <img src="https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=400&h=260&fit=crop" alt="">
+          <span class="k-prod-promo">-20%</span>
+          <div class="k-prod-wishlist" onclick="toggleWish(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l7.78-7.78a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        </div>
+        <div class="k-prod-body">
+          <div class="k-prod-cat">Smartphones</div>
+          <div class="k-prod-name">Tecno Spark 20 Pro+ – 256Go/8Go RAM – Triple Caméra 108MP</div>
+          <div class="k-prod-stars"><span class="k-stars-filled">★★★★★</span><span class="k-stars-count">(48)</span></div>
+          <div class="k-prod-pricing"><span class="k-prod-price">95 000 FCFA</span><span class="k-prod-old">119 000 FCFA</span></div>
+          <div class="k-prod-footer">
+            <button class="k-btn-cart" onclick="addCart(this)">Ajouter au panier</button>
+            <button class="k-btn-quick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="k-prod-card">
+        <div class="k-prod-img">
+          <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&h=260&fit=crop" alt="">
+          <div class="k-prod-wishlist" onclick="toggleWish(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l7.78-7.78a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        </div>
+        <div class="k-prod-body">
+          <div class="k-prod-cat">Smartphones</div>
+          <div class="k-prod-name">Samsung Galaxy A35 – 128Go – Exynos 1380 – Écran AMOLED 6.6"</div>
+          <div class="k-prod-stars"><span class="k-stars-filled">★★★★☆</span><span class="k-stars-count">(31)</span></div>
+          <div class="k-prod-pricing"><span class="k-prod-price">165 000 FCFA</span></div>
+          <div class="k-prod-footer">
+            <button class="k-btn-cart" onclick="addCart(this)">Ajouter au panier</button>
+            <button class="k-btn-quick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="k-prod-card">
+        <div class="k-prod-img">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=260&fit=crop" alt="">
+          <span class="k-prod-promo">-15%</span>
+          <div class="k-prod-wishlist" onclick="toggleWish(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l7.78-7.78a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        </div>
+        <div class="k-prod-body">
+          <div class="k-prod-cat">Accessoires Audio</div>
+          <div class="k-prod-name">Sony WH-1000XM5 – Casque Bluetooth Réduction de Bruit Premium</div>
+          <div class="k-prod-stars"><span class="k-stars-filled">★★★★★</span><span class="k-stars-count">(89)</span></div>
+          <div class="k-prod-pricing"><span class="k-prod-price">85 000 FCFA</span><span class="k-prod-old">99 000 FCFA</span></div>
+          <div class="k-prod-footer">
+            <button class="k-btn-cart" onclick="addCart(this)">Ajouter au panier</button>
+            <button class="k-btn-quick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="k-prod-card">
+        <div class="k-prod-img">
+          <img src="https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=400&h=260&fit=crop" alt="">
+          <div class="k-prod-wishlist" onclick="toggleWish(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l7.78-7.78a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        </div>
+        <div class="k-prod-body">
+          <div class="k-prod-cat">Montres Connectées</div>
+          <div class="k-prod-name">Huawei Watch GT4 – GPS intégré – Autonomie 14 jours</div>
+          <div class="k-prod-stars"><span class="k-stars-filled">★★★★☆</span><span class="k-stars-count">(22)</span></div>
+          <div class="k-prod-pricing"><span class="k-prod-price">120 000 FCFA</span></div>
+          <div class="k-prod-footer">
+            <button class="k-btn-cart" onclick="addCart(this)">Ajouter au panier</button>
+            <button class="k-btn-quick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="k-banner-strip">
+    <div class="k-banner-item"><div class="k-banner-icon">🚚</div><div class="k-banner-text"><strong>Livraison Rapide</strong><span>Yaoundé & Douala en 24h</span></div></div>
+    <div class="k-banner-item"><div class="k-banner-icon">✅</div><div class="k-banner-text"><strong>Produits Certifiés</strong><span>100% authentiques, garantis</span></div></div>
+    <div class="k-banner-item"><div class="k-banner-icon">🔄</div><div class="k-banner-text"><strong>Échange Facile</strong><span>Reprise de votre ancien appareil</span></div></div>
+    <div class="k-banner-item"><div class="k-banner-icon">📞</div><div class="k-banner-text"><strong>Support 7j/7</strong><span>Disponible par WhatsApp</span></div></div>
+  </div>
+
+  <footer class="k-footer">
+    <div class="k-footer-grid">
+      <div>
+        <div class="k-footer-brand-name">SMARTTECH</div>
+        <div class="k-footer-brand-desc">Votre spécialiste en téléphonie mobile au Cameroun. Vente, échange et accessoires à Yaoundé et Douala depuis 2018.</div>
+        <div class="k-footer-contact">
+          📞 <a href="#">695 74 06 43</a> / <a href="#">671 77 19 90</a><br>
+          📧 <a href="#">contact@smarttech.cm</a><br>
+          📍 Yaoundé, Cameroun
+        </div>
+      </div>
+      <div>
+        <div class="k-footer-col-title">Navigation</div>
+        <div class="k-footer-links">
+          <a href="#">Accueil</a><a href="#">Nos Produits</a>
+          <a href="#">Blog</a><a href="#">À propos</a><a href="#">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="k-footer-col-title">Mon Compte</div>
+        <div class="k-footer-links">
+          <a href="#">Se connecter</a><a href="#">Créer un compte</a>
+          <a href="#">Mes commandes</a><a href="#">Mes échanges</a>
+          <a href="#">Télécharger facture</a>
+        </div>
+      </div>
+      <div>
+        <div class="k-footer-col-title">Informations</div>
+        <div class="k-footer-links">
+          <a href="#">FAQ</a><a href="#">Livraison</a>
+          <a href="#">Retours</a><a href="#">Confidentialité</a><a href="#">CGV</a>
+        </div>
+      </div>
+    </div>
+    <div class="k-footer-bottom">
+      <span>© 2026 SmartTech Cameroun. Tous droits réservés.</span>
+      <span>Fait avec ❤️ au Cameroun</span>
+    </div>
+  </footer>
+
+  <div class="k-whatsapp">
+    <div class="k-whatsapp-tooltip">Besoin d'aide ? Discutez avec nous</div>
+    <div class="k-whatsapp-btn">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.switcher button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// Slider
+let cur = 0;
+const slides = document.querySelectorAll('.k-slide');
+const dots = document.querySelectorAll('.k-dot');
+
+function goSlide(n) {
+  slides[cur].classList.remove('active');
+  dots[cur].classList.remove('active');
+  cur = (n + slides.length) % slides.length;
+  slides[cur].classList.add('active');
+  dots[cur].classList.add('active');
+}
+function changeSlide(d) { goSlide(cur + d); }
+setInterval(() => changeSlide(1), 5000);
+
+// Wishlist
+function toggleWish(el) {
+  const svg = el.querySelector('svg');
+  if (el.dataset.active) {
+    svg.style.fill = 'none'; svg.style.stroke = '#ccc';
+    delete el.dataset.active;
+  } else {
+    svg.style.fill = '#E63228'; svg.style.stroke = '#E63228';
+    el.dataset.active = '1';
+  }
+}
+
+// Add to cart
+function addCart(btn) {
+  const orig = btn.textContent;
+  btn.textContent = '✓ Ajouté !';
+  btn.style.background = '#16a34a';
+  setTimeout(() => { btn.textContent = orig; btn.style.background = ''; }, 1600);
+}
+</script>
+</body>
+</html>

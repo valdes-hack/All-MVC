@@ -10,6 +10,14 @@ class ProduitController extends Controller {
 
     public function index() {
         $this->view('produits/index', ['produits' => $this->produitModel->getProduits()]);
+        if(isset($_SESSION['user_role']) && $_SESSION['user_role'] <= 2) {
+        $produits = $this->produitModel->getProduits(); // Avec jointure categorie
+        $this->view('produits/index', ['produits' => $produits]);
+    } else {
+        // Sinon on montre le catalogue visiteur
+        $produits = $this->produitModel->getProduitsActifs();
+        $this->view('produits/catalogue', ['produits' => $produits]);
+    }
     }
 
     public function show($id) {
@@ -26,4 +34,5 @@ class ProduitController extends Controller {
             $this->view('produits/create', ['categories' => $catModel->getAll()]);
         }
     }
+    
 }
